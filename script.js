@@ -11,14 +11,19 @@ const CONFIG = {
 /* PROYECTOS · para agregar uno, copia un bloque { ... } y cambia los textos.
    tipo: "corporativo" | "landing" | "sistema"
    estado: "Concepto" o "Prototipo" mientras no sea un cliente real con permiso escrito.
-   demo (opcional): link a un prototipo navegable; si está, la tarjeta muestra "Ver prototipo". */
+   demo (opcional): link a un prototipo navegable; si está, la tarjeta muestra "Ver prototipo".
+   capturas (opcional): link a capturas de la plataforma real; muestra "Ver capturas".
+   imagen (opcional): captura que reemplaza la miniatura dibujada de la tarjeta. */
 const PROYECTOS = [
   { tipo:"sistema", estado:"Prototipo", rubro:"Educación superior",
-    titulo:"ContexIA · Asistente pedagógico con IA",
-    resumen:"Asistente para docentes que prepara material con IA usando solo las fuentes autorizadas del ramo. Tú confirmas antes de generar y el sistema prioriza lo que más le cuesta al curso.",
-    incluye:["Asistente con citas a las fuentes","Confirmación del docente antes de generar","Perfil del curso con notas y encuestas agregadas"],
-    tech:["Node.js","PostgreSQL + pgvector","Python","IA local (Ollama)"],
-    demo:"https://moelca.cl/contexia-demo/" },
+    titulo:"ContexIA · Asistente pedagógico con IA y RAG",
+    resumen:"Asistente para docentes que usa RAG: antes de responder busca en las fuentes autorizadas del ramo y cita lo que usó. Suma un perfil agregado del curso que cruza notas y encuestas para mostrar dónde decae la sección. Tú confirmas antes de generar.",
+    incluye:["RAG con citas a las fuentes autorizadas","Perfil agregado del curso con notas y encuestas","Confirmación del docente antes de generar material","Fuentes, notas, encuestas y bitácora por sección"],
+    tech:["Node.js","PostgreSQL + pgvector","Python · embeddings E5","IA local (Ollama)"],
+    demo:"https://moelca.cl/contexia-demo/",
+    capturas:"https://moelca.cl/contexia-demo/#capturas",
+    imagen:"https://moelca.cl/contexia-demo/capturas/04-asistente-rag.webp",
+    imagenAlt:"Asistente pedagógico de ContexIA respondiendo con el perfil agregado del curso y una cita a las fuentes" },
   { tipo:"corporativo", estado:"Concepto", rubro:"Industria",
     titulo:"Sitio para empresa de servicios industriales",
     resumen:"Una empresa técnica necesita mostrar sus servicios y recibir solicitudes de cotización sin depender solo del teléfono.",
@@ -69,14 +74,19 @@ function render(filtro){
   const lista = PROYECTOS.filter(p => filtro === "todos" || p.tipo === filtro);
   $("#projectList").innerHTML = lista.map(p => `
     <article class="card">
-      <div class="thumb" aria-hidden="true">${thumb(p.tipo)}<span class="stamp">${p.estado}</span></div>
+      ${p.imagen
+        ? `<div class="thumb thumb-img"><img src="${p.imagen}" alt="${p.imagenAlt || ""}" loading="lazy" width="1440" height="900"><span class="stamp">${p.estado}</span></div>`
+        : `<div class="thumb" aria-hidden="true">${thumb(p.tipo)}<span class="stamp">${p.estado}</span></div>`}
       <div class="body">
         <span class="tag">${p.estado} · ${p.rubro} · ${TIPOS[p.tipo]}</span>
         <h3>${p.titulo}</h3>
         <p>${p.resumen}</p>
         <ul>${p.incluye.map(i => `<li>${i}</li>`).join("")}</ul>
         <div class="chips">${p.tech.map(t => `<span class="chip">${t}</span>`).join("")}</div>
-        ${p.demo ? `<a class="card-demo" href="${p.demo}" target="_blank" rel="noopener">Ver prototipo <span aria-hidden="true">→</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>` : ""}
+        ${p.demo || p.capturas ? `<div class="card-links">
+          ${p.demo ? `<a class="card-demo" href="${p.demo}" target="_blank" rel="noopener">Ver prototipo <span aria-hidden="true">→</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>` : ""}
+          ${p.capturas ? `<a class="card-demo" href="${p.capturas}" target="_blank" rel="noopener">Ver capturas <span aria-hidden="true">→</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>` : ""}
+        </div>` : ""}
       </div>
     </article>`).join("");
 }
