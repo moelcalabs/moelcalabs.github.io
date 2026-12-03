@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
   <script>
     // Aplica el tema guardado antes de pintar, para evitar un parpadeo.
     try { var t = localStorage.getItem("contexia-demo-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -214,11 +214,22 @@
     </main>
   </div>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Visor de capturas. Usa las flechas del teclado o desliza para cambiar de imagen" tabindex="-1">
+    <p class="lb-count mono" id="lb-count" aria-live="polite"></p>
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Cerrar visor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="lb-stage">
+      <figure class="lb-figure">
+        <img id="lb-img" src="" alt="" draggable="false">
+        <figcaption id="lb-caption"></figcaption>
+      </figure>
+    </div>
+  </dialog>
+
   <footer class="footer">
     <p>Prototipo desarrollado por <a href="https://moelca.cl" rel="noopener">MOELCA LABS</a></p>
     <p class="muted">Concepto demostrativo. Institución, ramo, estudiantes, fuentes y notas son ficticios.</p>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

@@ -392,7 +392,62 @@ document.addEventListener("click", (ev) => {
   answer(trigger.dataset.ask);
 });
 
+/* ---------- Visor de capturas ----------
+   Click en una captura: se abre centrada sobre un fondo desenfocado.
+   Teclas ← → o deslizar en el celular para cambiar de imagen (sin flechas en pantalla).
+   Esc, la X o un click fuera de la imagen para cerrar. */
+function initLightbox() {
+  const box = $("#lightbox");
+  const shots = [...document.querySelectorAll(".shot")];
+  if (!box || !shots.length || typeof box.showModal !== "function") return;
+  const img = $("#lb-img"), caption = $("#lb-caption"), count = $("#lb-count");
+  let actual = 0;
+
+  function mostrar(i) {
+    actual = (i + shots.length) % shots.length;
+    const fig = shots[actual], fuente = fig.querySelector("img");
+    img.src = fuente.getAttribute("src");
+    img.alt = fuente.alt;
+    caption.innerHTML = fig.querySelector("figcaption").innerHTML;
+    count.textContent = `${actual + 1} / ${shots.length}`;
+    // Precarga las vecinas para que el cambio sea inmediato.
+    [actual - 1, actual + 1].forEach((n) => { new Image().src = shots[(n + shots.length) % shots.length].querySelector("img").getAttribute("src"); });
+  }
+  function abrir(i) { mostrar(i); box.showModal(); document.body.classList.add("lb-open"); box.focus(); }
+  function cerrar() { box.close(); }
+
+  shots.forEach((fig, i) => {
+    fig.querySelector("a").addEventListener("click", (e) => { e.preventDefault(); abrir(i); });
+  });
+  box.addEventListener("close", () => {
+    document.body.classList.remove("lb-open");
+    shots[actual].querySelector("a").focus({ preventScroll: false });
+  });
+  $("#lb-close").addEventListener("click", cerrar);
+  // Click en el fondo (fuera de la imagen y los controles) cierra el visor.
+  box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("lb-stage")) cerrar(); });
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); mostrar(actual - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); mostrar(actual + 1); }
+  });
+  // Deslizar con el dedo en el celular.
+  let inicioX = null;
+  box.addEventListener("touchstart", (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    if (inicioX === null) return;
+    const dx = e.changedTouches[0].clientX - inicioX; inicioX = null;
+    if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+  });
+  // Sin menú del click derecho ni arrastre sobre las capturas.
+  document.querySelectorAll(".shot img, #lb-img").forEach((el) => {
+    el.setAttribute("draggable", "false");
+    el.addEventListener("contextmenu", (e) => e.preventDefault());
+    el.addEventListener("dragstart", (e) => e.preventDefault());
+  });
+}
+
 /* ---------- Arranque ---------- */
+initLightbox();
 renderHome();
 renderSources();
 renderProfile();
