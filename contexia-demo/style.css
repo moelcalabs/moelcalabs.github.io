@@ -308,6 +308,15 @@ main:focus { outline: none; }
 .footer a { font-weight: 600; color: var(--primary); }
 
 /* ---------- Celular ---------- */
+/* ---------- Capturas de la plataforma real ---------- */
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.shot { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.shot a { display: block; }
+.shot a:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-bottom: 1px solid var(--border); }
+.shot figcaption { padding: 14px 16px; font-size: .92rem; color: var(--text-2); }
+.shot figcaption strong { color: var(--text); }
+
 @media (max-width: 860px) {
   .topbar { padding: 10px 16px; gap: 10px; }
   .context-chip { display: none; }

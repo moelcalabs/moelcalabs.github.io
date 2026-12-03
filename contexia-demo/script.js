@@ -124,7 +124,7 @@ $("#theme-toggle").addEventListener("click", () => {
 syncThemeButton();
 
 /* ---------- Navegación por pantallas ---------- */
-const VIEWS = ["inicio", "asistente", "fuentes", "perfil", "notas", "encuestas"];
+const VIEWS = ["inicio", "asistente", "fuentes", "perfil", "notas", "encuestas", "capturas"];
 function showView(name, { focus = true } = {}) {
   const view = VIEWS.includes(name) ? name : "inicio";
   document.querySelectorAll(".view").forEach((v) => { v.hidden = v.dataset.view !== view; });

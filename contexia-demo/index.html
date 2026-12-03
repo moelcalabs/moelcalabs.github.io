@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ContexIA · Prototipo</title>
-  <meta name="description" content="Prototipo demostrativo de ContexIA, asistente pedagógico con IA y fuentes autorizadas. Datos ficticios. MOELCA LABS.">
+  <meta name="description" content="Prototipo demostrativo de ContexIA, asistente pedagógico con IA y RAG sobre fuentes autorizadas, con perfil agregado del curso. Datos ficticios. MOELCA LABS.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,6 +42,7 @@
       <a href="#perfil" data-nav="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Perfil</span></a>
       <a href="#notas" data-nav="notas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span>Notas</span></a>
       <a href="#encuestas" data-nav="encuestas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg><span>Encuestas</span></a>
+      <a href="#capturas" data-nav="capturas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span>Capturas</span></a>
     </nav>
 
     <main id="main" tabindex="-1">
@@ -49,7 +50,7 @@
       <section class="view" data-view="inicio" aria-labelledby="h-inicio">
         <p class="eyebrow">Panel de la sección</p>
         <h1 id="h-inicio">Hola, docente demo</h1>
-        <p class="lead">ContexIA te ayuda a preparar material con IA usando solo las fuentes autorizadas de tu ramo. Tú confirmas antes de que se genere cualquier cosa.</p>
+        <p class="lead">ContexIA te ayuda a preparar material con IA usando solo las fuentes autorizadas de tu ramo. Usa RAG: antes de responder busca en esas fuentes y cita lo que usó. También lee el perfil agregado del curso para priorizar lo que más cuesta. Tú confirmas antes de que se genere cualquier cosa. <a href="#capturas">Ver capturas de la plataforma real</a>.</p>
 
         <div class="grid cards-3">
           <article class="card">
@@ -155,6 +156,60 @@
         <h1 id="h-encuestas">Percepción del avance del proyecto</h1>
         <p class="lead"><span class="badge badge-closed">Cerrada</span> <span id="survey-count"></span> Ves resultados agregados, nunca respuestas individuales.</p>
         <div class="survey" id="survey"></div>
+      </section>
+
+      <!-- CAPTURAS -->
+      <section class="view" data-view="capturas" aria-labelledby="h-capturas" hidden>
+        <p class="eyebrow">Plataforma real</p>
+        <h1 id="h-capturas">Así se ve ContexIA funcionando</h1>
+        <p class="lead">Estas capturas son de la plataforma real, tomadas en su entorno local con su diseño y colores originales. Para proteger a la institución reemplacé el nombre de la institución, del ramo, del docente y los correos reales por datos ficticios. Los estudiantes son cuentas de prueba.</p>
+        <h2 class="section-title">Vista docente</h2>
+        <div class="shots">
+          <figure class="shot">
+            <a href="capturas/01-login.webp" target="_blank" rel="noopener"><img src="capturas/01-login.webp" alt="Pantalla de acceso docente de ContexIA con correo, contraseña y acceso institucional" width="1440" height="900" loading="lazy"></a>
+            <figcaption><strong>Acceso docente.</strong> Ingreso con correo y contraseña. Presenta las tres ideas del producto: contexto del curso, RAG académico y decisión docente.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="capturas/02-panel-seccion.webp" target="_blank" rel="noopener"><img src="capturas/02-panel-seccion.webp" alt="Panel de una sección con estudiantes, respuestas, fuentes y accesos a perfil agregado, notas y asistente" width="1440" height="900" loading="lazy"></a>
+            <figcaption><strong>Panel de sección.</strong> Cada sección tiene sus propias herramientas y su contexto separado: perfil agregado, notas, asistente, fuentes, encuestas y bitácora.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="capturas/03-perfil-agregado.webp" target="_blank" rel="noopener"><img src="capturas/03-perfil-agregado.webp" alt="Perfil agregado del curso con el resultado de aprendizaje más débil y señales de la encuesta" width="1440" height="900" loading="lazy"></a>
+            <figcaption><strong>Perfil agregado del curso.</strong> Cruza notas por resultado de aprendizaje con encuestas y muestra en qué decae la sección. Solo usa grupos de 5 o más estudiantes.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="capturas/04-asistente-rag.webp" target="_blank" rel="noopener"><img src="capturas/04-asistente-rag.webp" alt="Asistente pedagógico respondiendo con datos del perfil agregado y una cita a las fuentes" width="1440" height="900" loading="lazy"></a>
+            <figcaption><strong>Asistente pedagógico con RAG.</strong> Respuesta real del modelo local. Usa el perfil agregado del curso y cita la fuente recuperada ([F2]).</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="capturas/05-fuentes-rag.webp" target="_blank" rel="noopener"><img src="capturas/05-fuentes-rag.webp" alt="Fuentes académicas con el proceso RAG: carga, extracción, fragmentación, vectorización e integración con la IA" width="1440" height="900" loading="lazy"></a>
+            <figcaption><strong>Fuentes y proceso RAG.</strong> Cada documento pasa por carga, extracción, fragmentación y vectorización antes de llegar al asistente.</figcaption>
+          </figure>
+        </div>
+
+        <h2 class="section-title">Vista administrador</h2>
+        <div class="shots">
+          <figure class="shot">
+            <a href="capturas/06-admin-resumen.webp" target="_blank" rel="noopener"><img src="capturas/06-admin-resumen.webp" alt="Panel de administración con usuarios, carreras, ramos, secciones, perfiles de acceso y actividad reciente" width="1440" height="900" loading="lazy"></a>
+            <figcaption><strong>Panel de administración.</strong> Resumen de usuarios, carreras, ramos y secciones, con la distribución de perfiles y la actividad reciente.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="capturas/07-admin-usuarios.webp" target="_blank" rel="noopener"><img src="capturas/07-admin-usuarios.webp" alt="Gestión de usuarios y roles con estado, acceso, contraseña y acciones por cuenta" width="1440" height="900" loading="lazy"></a>
+            <figcaption><strong>Usuarios y roles.</strong> Crea cuentas, asigna roles, bloquea accesos y genera códigos para activar o recuperar la contraseña.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="capturas/08-admin-almacenamiento.webp" target="_blank" rel="noopener"><img src="capturas/08-admin-almacenamiento.webp" alt="Almacenamiento con cuotas por docente, capacidad física y cola de procesamiento RAG" width="1440" height="900" loading="lazy"></a>
+            <figcaption><strong>Almacenamiento.</strong> Controla cuotas por docente, la capacidad disponible y la cola de procesamiento RAG de los documentos.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="capturas/10-admin-rag.webp" target="_blank" rel="noopener"><img src="capturas/10-admin-rag.webp" alt="Diagnóstico RAG con documentos indexados, parámetros de búsqueda y consultas recientes" width="1440" height="900" loading="lazy"></a>
+            <figcaption><strong>Diagnóstico RAG.</strong> Muestra los documentos indexados, los parámetros de la búsqueda semántica y el resultado de cada consulta.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="capturas/09-admin-vistas.webp" target="_blank" rel="noopener"><img src="capturas/09-admin-vistas.webp" alt="Vistas por perfil para revisar la experiencia de administrador, docente y estudiante" width="1440" height="900" loading="lazy"></a>
+            <figcaption><strong>Vistas por perfil.</strong> El administrador revisa la experiencia del docente y del estudiante sin perder su acceso.</figcaption>
+          </figure>
+        </div>
       </section>
     </main>
   </div>
