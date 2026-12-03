@@ -10,8 +10,15 @@ const CONFIG = {
 
 /* PROYECTOS · para agregar uno, copia un bloque { ... } y cambia los textos.
    tipo: "corporativo" | "landing" | "sistema"
-   estado: "Concepto" o "Prototipo" mientras no sea un cliente real con permiso escrito. */
+   estado: "Concepto" o "Prototipo" mientras no sea un cliente real con permiso escrito.
+   demo (opcional): link a un prototipo navegable; si está, la tarjeta muestra "Ver prototipo". */
 const PROYECTOS = [
+  { tipo:"sistema", estado:"Prototipo", rubro:"Educación superior",
+    titulo:"ContexIA · Asistente pedagógico con IA",
+    resumen:"Asistente para docentes que prepara material con IA usando solo las fuentes autorizadas del ramo. Tú confirmas antes de generar y el sistema prioriza lo que más le cuesta al curso.",
+    incluye:["Asistente con citas a las fuentes","Confirmación del docente antes de generar","Perfil del curso con notas y encuestas agregadas"],
+    tech:["Node.js","PostgreSQL + pgvector","Python","IA local (Ollama)"],
+    demo:"https://moelca.cl/contexia-demo/" },
   { tipo:"corporativo", estado:"Concepto", rubro:"Industria",
     titulo:"Sitio para empresa de servicios industriales",
     resumen:"Una empresa técnica necesita mostrar sus servicios y recibir solicitudes de cotización sin depender solo del teléfono.",
@@ -69,6 +76,7 @@ function render(filtro){
         <p>${p.resumen}</p>
         <ul>${p.incluye.map(i => `<li>${i}</li>`).join("")}</ul>
         <div class="chips">${p.tech.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+        ${p.demo ? `<a class="card-demo" href="${p.demo}" target="_blank" rel="noopener">Ver prototipo <span aria-hidden="true">→</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>` : ""}
       </div>
     </article>`).join("");
 }
